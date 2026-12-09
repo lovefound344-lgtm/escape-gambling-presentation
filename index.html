@@ -107,15 +107,14 @@ const CCTV_SCENES = [
   { id: 4, filename: "cctv4.webp" }
 ];
 
-// CCTV 완성 이미지가 저장된 위치를 자동으로 탐색합니다.
-// 우선순위: assets/cctv/ → assets/backgrounds/ → assets/
+// CCTV 완성 이미지는 escape-gambling-presentation/assets/에 저장되어 있습니다.
+const CCTV_ASSET_BASE = "./assets/";
+const CCTV_RAW_BASE = "https://raw.githubusercontent.com/lovefound344-lgtm/escape-gambling-presentation/main/assets/";
+
 function cctvAssetCandidates(filename){
   return [
-    "./" + filename,
-    A + filename,
-    A + "characters/" + filename,
-    A + "cctv/" + filename,
-    A + "backgrounds/" + filename
+    CCTV_ASSET_BASE + filename,
+    CCTV_RAW_BASE + filename
   ];
 }
 
