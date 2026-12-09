@@ -282,13 +282,20 @@ let basicAsked=false;
 function renderInterrogation(){
   $("showBallWrap").classList.toggle("hide",!state.ball);
   $("needBall").classList.toggle("hide",state.ball);
+  $("backHubFromJ").textContent=state.breakthrough
+    ?"핵심 진술을 확보하고 수사본부로 돌아가기 →"
+    :"수사 화면으로 돌아가기";
   if(state.breakthrough){$("jl").innerHTML='<b>재연</b><br>“…처음에 조금 땄을 때 제가 이용하던 사이트를 도근이한테도 알려줬어요. 추천인 혜택이 있다고 해서요. 그런데 저도 계속 잃고 있었어요.”';$("jp").src=A+"characters/jaeyeon-broken.webp"}
 }
 $("basicQ").addEventListener("click",()=>{
   basicAsked=true;$("jl").innerHTML='<b>재연</b><br>“점심에 같이 농구했어요. 말다툼이 조금 있었고… 도근이가 먼저 가버렸어요. 공은 그때 터졌고요.”';$("jp").src=A+"characters/jaeyeon-evasive.webp";$("basicQ").disabled=true;
 });
 $("presentBallBtn").addEventListener("click",()=>{
-  state.breakthrough=true;$("jl").innerHTML='<b>재연</b><br>“…서로 밀친 건 맞아요. 공이 펜스 쪽으로 눌렸어요. 그리고… 처음에 조금 땄을 때 제가 이용하던 사이트를 도근이한테도 알려줬어요. 추천인 혜택이 있다고 해서요.”';$("jp").src=A+"characters/jaeyeon-broken.webp";$("presentBallBtn").disabled=true;setTimeout(()=>{go("hub",3)},900);
+  state.breakthrough=true;
+  $("jl").innerHTML='<b>재연</b><br>“…서로 밀친 건 맞아요. 공이 펜스 쪽으로 눌렸어요. 그리고… 처음에 조금 땄을 때 제가 이용하던 사이트를 도근이한테도 알려줬어요. 추천인 혜택이 있다고 해서요.”';
+  $("jp").src=A+"characters/jaeyeon-broken.webp";
+  $("presentBallBtn").disabled=true;
+  $("backHubFromJ").textContent="핵심 진술을 확보하고 수사본부로 돌아가기 →";
 });
 $("backHubFromJ").addEventListener("click",()=>go("hub",3));
 
