@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07101c">
+<title>사라진 도근이를 찾아라 | 3분 체험</title>
+<style>
+:root{--bg:#07101c;--panel:#0d1928;--line:#26394e;--text:#f8fafc;--muted:#94a3b8;--sky:#38bdf8;--green:#34d399;--amber:#fbbf24;--rose:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#153856,#07101c 45%,#03070c);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+button{font:inherit}.app{width:min(100%,580px);min-height:100vh;margin:auto;padding:0 14px 28px}.top{position:sticky;top:0;z-index:50;padding:12px 0 9px;background:linear-gradient(#07101cf7,#07101cdd,#07101c00);backdrop-filter:blur(8px)}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px}.k{font-size:10px;font-weight:900;letter-spacing:.15em;color:var(--sky)}.brand b{font-size:16px}.pill{font-size:10px;border:1px solid #334155;border-radius:999px;padding:6px 9px;color:#cbd5e1;white-space:nowrap}
+.prog{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:9px}.prog i{height:4px;background:#1f2937;border-radius:9px}.prog i.on{background:linear-gradient(90deg,var(--sky),var(--green))}
+.screen{display:none;animation:f .18s ease}.screen.on{display:block}@keyframes f{from{opacity:.3;transform:translateY(4px)}}
+.card{background:linear-gradient(180deg,#101d2de8,#09131fe8);border:1px solid var(--line);border-radius:23px;padding:17px;box-shadow:0 18px 48px #0005}.hero{text-align:center;padding:28px 19px;margin-top:8px}.hero .ico{width:68px;height:68px;border-radius:22px;background:linear-gradient(145deg,#0ea5e9,#0f766e);display:grid;place-items:center;font-size:33px;margin:0 auto 16px}.hero h1{font-size:28px;line-height:1.18;margin:6px 0}.hero p{color:#cbd5e1;font-size:14px;line-height:1.65}
+.step{font-size:10px;font-weight:900;letter-spacing:.15em;color:var(--amber)}.head{margin:16px 0 10px}.head h2{font-size:22px;margin:4px 0}.head p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.btn{width:100%;border:0;border-radius:15px;padding:13px 14px;min-height:48px;font-weight:900;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.primary{background:linear-gradient(135deg,#38bdf8,#2dd4bf);color:#03202a}.secondary{background:#142237;border:1px solid #334155;color:#e2e8f0}.skip{background:transparent;border:1px dashed #475569;color:#94a3b8;font-size:12px}.row{display:flex;gap:8px}.row>*{flex:1}
+.status{margin-top:10px;padding:11px 12px;border:1px solid #2a3e54;border-radius:13px;background:#07111d;font-size:12px;line-height:1.55;color:#cbd5e1}.good{border-color:#34d39966;background:#064e3b2e;color:#a7f3d0}.warn{border-color:#fbbf2466;background:#78350f2b;color:#fde68a}
+.wire{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#020711;padding:7px;border:1px solid #20344a;border-radius:18px;margin:12px 0}.tile{position:relative;aspect-ratio:1;border:1px solid #334155;border-radius:11px;background:#111d2c;overflow:hidden}.tile.power{background:#0b3045;border-color:#38bdf899}.seg{position:absolute;background:#64748b;border-radius:99px}.power .seg{background:#38bdf8;box-shadow:0 0 7px #38bdf8}.n,.s{width:6px;height:52%;left:50%;transform:translateX(-50%)}.n{top:-1px}.s{bottom:-1px}.e,.w{height:6px;width:52%;top:50%;transform:translateY(-50%)}.e{right:-1px}.w{left:-1px}.node{position:absolute;width:13px;height:13px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);background:#94a3b8;border:2px solid #0f172a}.src{width:23px;height:23px;background:#fb7185;display:grid;place-items:center;font-size:10px}.bulb{position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#1e293b;font-size:9px}.bulb.lit{background:#fbbf24;color:#422006;box-shadow:0 0 12px #fbbf24}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:9px}.slot{min-height:44px;border:1px dashed #475569;border-radius:11px;background:#06101b;color:#64748b;font-size:10px}.slot.fill{border-style:solid;border-color:#38bdf866;color:white;background:#082537}.frames{display:grid;grid-template-columns:1fr 1fr;gap:8px}.frame{position:relative;aspect-ratio:4/3;border:1px solid #475569;border-radius:15px;overflow:hidden;background:#0f172a;padding:0;cursor:pointer}.frame.used{opacity:.25}.scene-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.45) contrast(1.08) brightness(.55)}.cctv-full{filter:grayscale(.18) contrast(1.04) brightness(.82);object-position:center}.frame.image-error::after{content:"CCTV 이미지 경로 확인";position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;font-size:11px;color:#fca5a5;background:#111827}.person{position:absolute;bottom:-8%;height:80%;object-fit:contain;filter:grayscale(.35)}.person.a{left:2%}.person.b{right:-5%}.bike{position:absolute;width:55%;right:0;bottom:2%;filter:grayscale(.4)}.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,#38bdf80e 5px 6px);pointer-events:none}.cam{position:absolute;left:7px;top:7px;font-size:8px;font-weight:900;background:#020617c9;border:1px solid #64748b;padding:4px 5px;border-radius:7px}.cue{position:absolute;right:7px;bottom:7px;font-size:18px}.memo{position:absolute;left:47%;top:49%;width:18px;height:13px;background:#fde047;transform:rotate(-8deg);box-shadow:0 1px 4px #000}
+.unlock{border:1px solid #34d39955;background:#064e3b36;border-radius:18px;padding:14px;margin-bottom:10px}.hub{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hub button{text-align:left;border:1px solid #334155;background:#101d2c;color:white;border-radius:19px;padding:15px;min-height:145px;cursor:pointer}.hub button.done{border-color:#34d39988;background:#063b3033}.hub .ico{font-size:27px}.hub h3{margin:18px 0 5px}.hub p{font-size:11px;line-height:1.5;color:#94a3b8;margin:0}
+.portrait{display:block;width:100%;height:245px;object-fit:contain;border:1px solid #334155;border-radius:19px;background:radial-gradient(circle at 50% 80%,#7c2d1233,transparent 55%)}.dialog{margin:10px 0;padding:12px;border-left:3px solid var(--amber);border-radius:0 13px 13px 0;background:#091522;font-size:13px;line-height:1.65}.q{width:100%;text-align:left;margin-top:7px;border:1px solid #334155;background:#111f30;color:white;border-radius:13px;padding:11px;font-weight:800}.q:disabled{opacity:.4}
+.room{position:relative;border-radius:18px;overflow:hidden;border:1px solid #334155}.room>img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.hot{position:absolute;width:44px;height:44px;border-radius:50%;border:2px solid #fde68a;background:#f59e0b55;color:white;font-weight:900;box-shadow:0 0 0 7px #fbbf2422;cursor:pointer}.hot.found{border-color:#34d399;background:#059669cc;box-shadow:none}.ev{display:none;gap:10px;margin-top:9px;padding:11px;border:1px solid #334155;background:#0b1725;border-radius:14px}.ev.show{display:flex}.ev img{width:74px;height:74px;border-radius:9px;object-fit:cover}.ev b{font-size:12px}.ev p{font-size:11px;color:#cbd5e1;line-height:1.45;margin:4px 0}
+.evidence-present{display:flex;align-items:center;gap:10px;border:1px solid #fbbf2466;background:#78350f22;border-radius:15px;padding:10px;margin:10px 0}.evidence-present img{width:72px;height:72px;object-fit:contain;border-radius:11px;background:#111827}
+.brief{display:grid;gap:8px}.brief>div{border:1px solid #334155;border-radius:14px;padding:11px;background:#0a1624;font-size:11px;line-height:1.55}.brief b{color:#f8fafc}.brief span{color:#cbd5e1}
+.choice{width:100%;text-align:left;border:1px solid #334155;background:#101d2c;color:#e2e8f0;border-radius:14px;padding:11px;margin-top:7px;font-size:12px;font-weight:800}.choice.active{border-color:#38bdf8;background:#0c4a6e55}.choice.people.active{border-color:#f59e0b;background:#78350f55}
+.call{border:1px solid #fbbf2466;background:#78350f2b;border-radius:20px;padding:18px;text-align:center;margin:10px 0}.num{font-size:56px;font-weight:1000;color:#fbbf24;line-height:1}.small{font-size:10px;color:#64748b}.hide{display:none!important}
+@media(max-width:390px){.app{padding-left:10px;padding-right:10px}.hero h1{font-size:25px}.hub button{min-height:132px;padding:12px}.portrait{height:220px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div><div class="k">성과공유회 · 3 MIN DEMO</div><b>사라진 도근이를 찾아라</b></div><span class="pill" id="badge">약 3분</span></div><div class="prog"><i id="p1"></i><i id="p2"></i><i id="p3"></i><i id="p4"></i><i id="p5"></i></div></header>
+<main>
+<section class="screen on" id="intro"><div class="card hero"><div class="ico">🔎</div><div class="step">INTERACTIVE PREVENTION GAME</div><h1>도근이에게<br>무슨 일이 생긴 걸까?</h1><p>실제 수업용 추리게임의 핵심 장면을 약 3분 동안 체험합니다.<br><b>전선 복구 → CCTV → 현장·심문 → 최종 추리 → 도움 연결</b></p><button class="btn primary" id="startBtn">체험 시작하기</button><p class="small">설치·로그인 없음 · 개인정보/점수 수집 없음</p></div></section>
+
+<section class="screen" id="wire"><div class="head"><div class="step">01 · AI VIBE CODING</div><h2>끊어진 전선을 복구하라</h2><p>타일을 눌러 회전시키고 전원에서 모든 전구까지 회로를 연결하세요.</p></div><div class="card"><div class="status">⚡ AI 바이브 코딩으로 구현한 인터랙티브 미니게임</div><div class="wire" id="wireboard"></div><div class="status" id="wirestatus">파란 선은 현재 전력이 흐르는 회로입니다.</div><div class="row" style="margin-top:9px"><button class="btn secondary" id="shuffleWireBtn">다시 섞기</button><button class="btn skip" id="skipWireBtn">시연용 SKIP →</button></div></div></section>
+
+<section class="screen" id="cctv"><div class="head"><div class="step">02 · CCTV INVESTIGATION</div><h2>손상된 CCTV 기록을 복원하라</h2><p>행동과 소지품의 변화를 보고 사건 순서대로 4개 장면을 선택하세요.</p></div><div class="card"><div class="slots" id="slots"></div><div class="frames" id="frames"></div><div class="status" id="cstatus">장면 4개를 순서대로 선택하세요.</div><div class="row" style="margin-top:9px"><button class="btn secondary" id="resetCBtn">초기화</button><button class="btn skip" id="skipCBtn">시연용 SKIP →</button></div></div></section>
+
+<section class="screen" id="hub"><div class="head"><div class="step">03 · STORY INVESTIGATION</div><h2>수사 권한이 해금되었습니다</h2><p>미션을 해결하면 새로운 인물 심문과 장소 조사가 열립니다.</p></div><div class="unlock">✅ <b>재연 심문</b>과 <b>농구장 조사</b> 권한이 열렸습니다.</div><div class="hub"><button id="hj"><div class="ico">🗣️</div><h3>재연 심문</h3><p>질문만으로는 핵심 진술을 얻기 어렵습니다.</p></button><button id="hl"><div class="ico">🏀</div><h3>농구장 조사</h3><p>현장에서 재연에게 제시할 단서를 확보합니다.</p></button></div><button id="finalBtn" class="btn primary" style="margin-top:9px" disabled>핵심 진술 확보 후 최종 추리가 열립니다</button></section>
+
+<section class="screen" id="court"><div class="head"><div class="step">SCENE · BASKETBALL COURT</div><h2>농구장 조사</h2><p>목요일 점심, 도근이와 재연이 다퉜던 현장을 확인하세요.</p></div><div class="card"><div class="room"><img src="https://raw.githubusercontent.com/lovefound344-lgtm/escape-gambling/main/assets/backgrounds/bg-02-court.webp" alt="농구장"><button id="ballHot" class="hot" style="left:43%;top:66%">?</button></div><div id="ballEvidence" class="ev"><img src="https://raw.githubusercontent.com/lovefound344-lgtm/escape-gambling/main/assets/clues/cl-1-1-basketball.webp" alt="터진 농구공"><div><b>터진 농구공</b><p>이음새가 찢어져 있고, 펜스 철사에 눌린 듯한 자국과 가느다란 긁힘이 남아 있습니다.</p></div></div><div class="status" id="courtStatus">현장에서 눈에 띄는 물건을 찾아보세요.</div><button class="btn primary hide" id="courtDoneBtn" style="margin-top:9px">농구공을 증거로 확보하고 돌아가기 →</button></div></section>
+
+<section class="screen" id="j"><div class="head"><div class="step">WITNESS · JAEYEON</div><h2>재연 심문</h2><p>기본 질문을 하고, 확보한 현장 단서를 제시해 진술의 변화를 확인하세요.</p></div><div class="card"><img id="jp" class="portrait" src="https://raw.githubusercontent.com/lovefound344-lgtm/escape-gambling/main/assets/characters/jaeyeon-neutral.webp" alt="재연"><div class="dialog" id="jl"><b>재연</b><br>“도근이랑 친한 건 맞아요. 그런데 저도 걔가 어디 있는지는 몰라요.”</div><button class="q" id="basicQ">마지막으로 도근이를 본 날, 무슨 일이 있었어?</button><div id="showBallWrap" class="hide"><div class="evidence-present"><img src="https://raw.githubusercontent.com/lovefound344-lgtm/escape-gambling/main/assets/clues/cl-1-1-basketball.webp" alt="터진 농구공"><div><div class="step">PRESENT EVIDENCE</div><b>터진 농구공을 재연에게 제시</b></div></div><button class="btn primary" id="presentBallBtn">농구공의 흔적을 보여주며 다시 묻기</button></div><div id="needBall" class="status warn">핵심 진술을 얻으려면 농구장에서 현장 단서를 확보해야 합니다.</div><button class="btn secondary" id="backHubFromJ" style="margin-top:9px">수사 화면으로 돌아가기</button></div></section>
+
+<section class="screen" id="final"><div class="head"><div class="step">04 · FINAL DEDUCTION</div><h2>최종 추리 보고서</h2><p>확보한 단서와 추가 수사 기록을 종합해 사건의 결론을 선택하세요.</p></div><div class="card"><div class="brief">
+<div><b>재연의 핵심 진술</b><br><span>“처음 조금 땄을 때 제가 이용하던 사이트를 도근이에게도 알려줬어요. 추천인 혜택이 있다고 해서요.”</span></div>
+<div><b>추가 수사 기록 · 독촉 메시지</b><br><span>동훈이 도근이에게 돈을 빌려준 뒤 반복적으로 상환을 요구하고 압박한 정황이 확인되었습니다.</span></div>
+<div><b>추가 수사 기록 · 마지막 연락</b><br><span>준혁이 도근이에게 “갈 데가 없으면 일단 우리 집으로 와.”라는 메시지를 보낸 기록이 확인되었습니다.</span></div>
+</div>
+<div class="status" style="margin-top:12px"><b>01. 도근이는 왜 사라졌는가?</b></div>
+<div id="causeChoices"></div>
+<div class="status" style="margin-top:12px"><b>02. 사건에 영향을 준 핵심 인물 2명은?</b></div>
+<div id="peopleChoices"></div>
+<div class="status" style="margin-top:12px"><b>03. 도근이는 지금 어디에 있는가?</b></div>
+<div id="locationChoices"></div>
+<button class="btn primary" id="submitFinalBtn" style="margin-top:12px">최종 추리 제출</button>
+<div id="finalFeedback" class="status hide"></div>
+<button class="btn skip hide" id="hintFinalBtn" style="margin-top:8px">시연용 힌트 보기</button>
+</div></section>
+
+<section class="screen" id="ending"><div class="head"><div class="step">05 · HELP CONNECTION</div><h2>도근이를 찾았습니다</h2><p>사건을 해결하는 것만큼 중요한 것은, 문제를 혼자 감당하지 않도록 도움과 연결하는 것입니다.</p></div><div class="card" style="text-align:center"><img style="height:190px;max-width:100%;object-fit:contain" src="https://raw.githubusercontent.com/lovefound344-lgtm/escape-gambling/main/assets/characters/dokeun-relieved.webp" alt="도근"><div class="dialog" style="text-align:left"><b>도근</b><br>“혼자 해결하려고 했는데… 점점 더 무서워졌어요.”</div><div class="call"><div class="step">한국도박문제예방치유원 헬프라인</div><div class="num">1336</div><b>도움을 요청하는 것도 용기입니다.</b><div class="small" style="margin-top:7px">국번 없이 1336</div></div><button class="btn primary" id="connectBtn">도움을 요청하고 연결하기</button><div id="ok" class="status good hide">✓ 보호자·학교·전문상담기관과 도움을 연결했습니다.<br><b>3분 체험이 완료되었습니다.</b></div><button id="again" class="btn secondary hide" style="margin-top:7px">처음부터 다시 체험</button></div><p class="small" style="text-align:center">실제 수업에서는 8개 미션과 단서·증언을 종합하여 사건을 추리합니다.</p></section>
+</main>
+</div>
+
+<script>
+"use strict";
+const A="https://raw.githubusercontent.com/lovefound344-lgtm/escape-gambling/main/assets/";
+const $=id=>document.getElementById(id);
+const screens=[...document.querySelectorAll(".screen")];
+let state={ball:false,breakthrough:false,finalAttempts:0};
+
+function go(id,n){
+  screens.forEach(x=>x.classList.toggle("on",x.id===id));
+  for(let i=1;i<=5;i++){const p=$("p"+i); if(p)p.classList.toggle("on",i<=n)}
+  window.scrollTo({top:0,behavior:"auto"});
+  if(id==="wire" && wireRot.length===0) shuffleWire();
+  if(id==="cctv" && cctvDeck.length===0) initCCTV();
+  if(id==="hub") renderHub();
+  if(id==="j") renderInterrogation();
+  if(id==="final") renderFinal();
+}
+
+$("startBtn").addEventListener("click",()=>go("wire",1));
+
+/* WIRE */
+const DIR=[{b:1,o:4,r:-1,c:0},{b:2,o:8,r:0,c:1},{b:4,o:1,r:1,c:0},{b:8,o:2,r:0,c:-1}];
+const wireSolution=[4,4,6,8,3,11,11,12,2,12,6,13,2,11,9,1], wireSrc=5, bulbs=[0,1,3,8,12,15];
+let wireRot=[];
+function rotateMask(m,t){while(t--){let n=0;if(m&1)n|=2;if(m&2)n|=4;if(m&4)n|=8;if(m&8)n|=1;m=n}return m}
+function wireMasks(){return wireSolution.map((m,i)=>rotateMask(m,wireRot[i]||0))}
+function powered(ms=wireMasks()){const v=new Set([wireSrc]),q=[wireSrc];while(q.length){const i=q.shift(),r=Math.floor(i/4),c=i%4,m=ms[i];DIR.forEach(d=>{if(!(m&d.b))return;const nr=r+d.r,nc=c+d.c;if(nr<0||nr>3||nc<0||nc>3)return;const ni=nr*4+nc;if(!(ms[ni]&d.o))return;if(!v.has(ni)){v.add(ni);q.push(ni)}})}return v}
+function noOpen(ms=wireMasks()){for(let i=0;i<16;i++){const r=Math.floor(i/4),c=i%4;for(const d of DIR){if(!(ms[i]&d.b))continue;const nr=r+d.r,nc=c+d.c;if(nr<0||nr>3||nc<0||nc>3)return false;const ni=nr*4+nc;if(!(ms[ni]&d.o))return false}}return true}
+function wireSolved(){const m=wireMasks();return noOpen(m)&&powered(m).size===16}
+function shuffleWire(){do{wireRot=wireSolution.map(()=>Math.floor(Math.random()*4))}while(wireSolved());renderWire()}
+function renderWire(){const board=$("wireboard"),m=wireMasks(),p=powered(m);board.innerHTML="";m.forEach((x,i)=>{const b=document.createElement("button");b.className="tile "+(p.has(i)?"power":"");b.type="button";b.addEventListener("click",()=>{wireRot[i]=(wireRot[i]+1)%4;renderWire();if(wireSolved())finishWire(false)});b.innerHTML=`${x&1?'<i class="seg n"></i>':''}${x&2?'<i class="seg e"></i>':''}${x&4?'<i class="seg s"></i>':''}${x&8?'<i class="seg w"></i>':''}<i class="node ${i===wireSrc?'src':''}">${i===wireSrc?'⚡':''}</i>${bulbs.includes(i)?`<i class="bulb ${p.has(i)?'lit':''}">●</i>`:''}`;board.appendChild(b)})}
+function finishWire(skip){const s=$("wirestatus");s.className="status good";s.textContent=skip?"시연용으로 미션을 건너뛰었습니다.":"✓ 전력 복구 성공!";setTimeout(()=>go("cctv",2),420)}
+$("shuffleWireBtn").addEventListener("click",shuffleWire);
+$("skipWireBtn").addEventListener("click",()=>finishWire(true));
+
+/* CCTV — 안정화 버전 */
+const CCTV_SCENES = [
+  { id: 1, filename: "cctv1.webp" },
+  { id: 2, filename: "cctv2.webp" },
+  { id: 3, filename: "cctv3.webp" },
+  { id: 4, filename: "cctv4.webp" }
+];
+
+// CCTV 완성 이미지가 저장된 위치를 자동으로 탐색합니다.
+// 우선순위: assets/cctv/ → assets/backgrounds/ → assets/
+function cctvAssetCandidates(filename){
+  return [
+    "./" + filename,
+    A + filename,
+    A + "characters/" + filename,
+    A + "cctv/" + filename,
+    A + "backgrounds/" + filename
+  ];
+}
+
+function attachCCTVImageFallback(img, filename, frameButton){
+  const candidates = cctvAssetCandidates(filename);
+  let index = 0;
+
+  const tryNext = () => {
+    if(index >= candidates.length){
+      img.removeEventListener("error", tryNext);
+      img.style.display = "none";
+      frameButton.classList.add("image-error");
+      frameButton.setAttribute("title", filename + " 파일을 찾지 못했습니다.");
+      return;
+    }
+    img.src = candidates[index++];
+  };
+
+  img.addEventListener("error", tryNext);
+  tryNext();
+}
+
+let cctvOrder = [];
+let cctvDeck = [];
+let cctvFinishing = false;
+
+function setCCTVStatus(message, type="normal"){
+  const s = $("cstatus");
+  if(!s) return;
+  s.className = type === "good" ? "status good" : type === "warn" ? "status warn" : "status";
+  s.textContent = message;
+}
+
+function shuffleArray(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function initCCTV(){
+  cctvOrder = [];
+  cctvFinishing = false;
+  cctvDeck = shuffleArray(CCTV_SCENES.map(x=>x.id));
+  setCCTVStatus("장면 4개를 사건 순서대로 선택하세요.");
+  renderCCTV();
+}
+
+function renderCCTV(){
+  const slots = $("slots");
+  const frames = $("frames");
+  if(!slots || !frames) return;
+
+  slots.replaceChildren();
+  frames.replaceChildren();
+
+  for(let i=0;i<4;i++){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "slot " + (cctvOrder[i] ? "fill" : "");
+    b.textContent = cctvOrder[i] ? `${i+1}번째 장면` : `${i+1}`;
+    b.disabled = cctvFinishing;
+
+    // 채워진 슬롯을 누르면 그 위치부터 뒤 선택을 취소
+    b.addEventListener("click", ()=>{
+      if(cctvFinishing || i >= cctvOrder.length) return;
+      cctvOrder = cctvOrder.slice(0, i);
+      setCCTVStatus("선택을 취소했습니다. 다음 장면을 다시 골라보세요.");
+      renderCCTV();
+    });
+    slots.appendChild(b);
+  }
+
+  cctvDeck.forEach(id=>{
+    const scene = CCTV_SCENES.find(x=>x.id===id);
+    if(!scene) return;
+
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "frame " + (cctvOrder.includes(id) ? "used" : "");
+    b.disabled = cctvFinishing || cctvOrder.includes(id);
+    b.setAttribute("aria-label", `CCTV 후보 장면 ${id}`);
+
+    const img = document.createElement("img");
+    img.className = "scene-bg cctv-full";
+    img.alt = `CCTV 장면 ${id}`;
+    attachCCTVImageFallback(img, scene.filename, b);
+
+    const scan = document.createElement("i");
+    scan.className = "scan";
+    scan.setAttribute("aria-hidden","true");
+
+    const cam = document.createElement("span");
+    cam.className = "cam";
+    cam.textContent = "RECOVERED FRAME";
+
+    b.append(img, scan, cam);
+    b.addEventListener("click", ()=>pickCCTV(id));
+    frames.appendChild(b);
+  });
+}
+
+function pickCCTV(id){
+  if(cctvFinishing || cctvOrder.length>=4 || cctvOrder.includes(id)) return;
+
+  cctvOrder.push(id);
+  renderCCTV();
+
+  if(cctvOrder.length < 4){
+    setCCTVStatus(`${cctvOrder.length}/4 장면 선택 완료.`);
+    return;
+  }
+
+  const correct = cctvOrder.every((value,index)=>value===index+1);
+  if(correct){
+    finishCCTV(false);
+  }else{
+    setCCTVStatus("순서가 맞지 않습니다. 행동과 소지품의 변화를 다시 살펴보세요. 위 슬롯을 누르면 해당 지점부터 다시 선택할 수 있습니다.", "warn");
+  }
+}
+
+function resetCCTV(){
+  if(cctvFinishing) return;
+  cctvOrder = [];
+  setCCTVStatus("장면 4개를 사건 순서대로 선택하세요.");
+  renderCCTV();
+}
+
+function finishCCTV(skip=false){
+  if(cctvFinishing) return;
+  cctvFinishing = true;
+  setCCTVStatus(
+    skip ? "시연용으로 CCTV 미션을 건너뛰었습니다." : "✓ CCTV 기록 복원 완료. 재연 심문과 농구장 조사가 해금됩니다.",
+    "good"
+  );
+  renderCCTV();
+  setTimeout(()=>go("hub",3), 520);
+}
+
+$("resetCBtn")?.addEventListener("click", resetCCTV);
+$("skipCBtn")?.addEventListener("click", ()=>finishCCTV(true));
+
+/* HUB / COURT */
+function renderHub(){
+  $("hl").classList.toggle("done",state.ball);
+  $("hj").classList.toggle("done",state.breakthrough);
+  $("hl").querySelector("p").textContent=state.ball?"✓ 터진 농구공 확보 완료":"현장에서 재연에게 제시할 단서를 확보합니다.";
+  $("hj").querySelector("p").textContent=state.breakthrough?"✓ 핵심 진술 확보 완료":"질문만으로는 핵심 진술을 얻기 어렵습니다.";
+  $("finalBtn").disabled=!state.breakthrough;
+  $("finalBtn").textContent=state.breakthrough?"최종 추리 보고서 작성 →":"핵심 진술 확보 후 최종 추리가 열립니다";
+}
+$("hl").addEventListener("click",()=>go("court",3));
+$("hj").addEventListener("click",()=>go("j",3));
+$("finalBtn").addEventListener("click",()=>go("final",4));
+
+$("ballHot").addEventListener("click",()=>{
+  state.ball=true;$("ballHot").classList.add("found");$("ballHot").textContent="✓";$("ballEvidence").classList.add("show");$("courtStatus").className="status good";$("courtStatus").textContent="✓ 터진 농구공을 핵심 증거로 확보했습니다.";$("courtDoneBtn").classList.remove("hide");
+});
+$("courtDoneBtn").addEventListener("click",()=>go("hub",3));
+
+/* INTERROGATION */
+let basicAsked=false;
+function renderInterrogation(){
+  $("showBallWrap").classList.toggle("hide",!state.ball);
+  $("needBall").classList.toggle("hide",state.ball);
+  if(state.breakthrough){$("jl").innerHTML='<b>재연</b><br>“…처음에 조금 땄을 때 제가 이용하던 사이트를 도근이한테도 알려줬어요. 추천인 혜택이 있다고 해서요. 그런데 저도 계속 잃고 있었어요.”';$("jp").src=A+"characters/jaeyeon-broken.webp"}
+}
+$("basicQ").addEventListener("click",()=>{
+  basicAsked=true;$("jl").innerHTML='<b>재연</b><br>“점심에 같이 농구했어요. 말다툼이 조금 있었고… 도근이가 먼저 가버렸어요. 공은 그때 터졌고요.”';$("jp").src=A+"characters/jaeyeon-evasive.webp";$("basicQ").disabled=true;
+});
+$("presentBallBtn").addEventListener("click",()=>{
+  state.breakthrough=true;$("jl").innerHTML='<b>재연</b><br>“…서로 밀친 건 맞아요. 공이 펜스 쪽으로 눌렸어요. 그리고… 처음에 조금 땄을 때 제가 이용하던 사이트를 도근이한테도 알려줬어요. 추천인 혜택이 있다고 해서요.”';$("jp").src=A+"characters/jaeyeon-broken.webp";$("presentBallBtn").disabled=true;setTimeout(()=>{go("hub",3)},900);
+});
+$("backHubFromJ").addEventListener("click",()=>go("hub",3));
+
+/* FINAL */
+const causeOpts=[["gamble","도박으로 인한 금전 문제와 주변의 압박"],["grade","성적 하락에 대한 스트레스"],["runaway","친구와 다툰 뒤 단순 가출"]];
+const peopleOpts=[["jaeyeon","재연"],["donghun","동훈"],["junhyeok","준혁"],["mother","도근이 어머니"]];
+const locationOpts=[["junhome","준혁의 집"],["pcbang","PC방"],["court","농구장"],["room","도근이의 방"]];
+let finalSel={cause:"",people:new Set(),location:""};
+function renderOptionGroup(id,opts,type){
+  const box=$(id);box.innerHTML="";
+  opts.forEach(([v,label])=>{const b=document.createElement("button");b.type="button";b.className="choice "+(type==="people"?"people ":"")+(type==="people"?finalSel.people.has(v):(finalSel[type]===v)?"active":"");if(type==="people"&&finalSel.people.has(v))b.classList.add("active");b.textContent=label;b.addEventListener("click",()=>{if(type==="people"){if(finalSel.people.has(v))finalSel.people.delete(v);else{if(finalSel.people.size>=2)return;finalSel.people.add(v)}}else finalSel[type]=v;renderFinal()});box.appendChild(b)})
+}
+function renderFinal(){renderOptionGroup("causeChoices",causeOpts,"cause");renderOptionGroup("peopleChoices",peopleOpts,"people");renderOptionGroup("locationChoices",locationOpts,"location")}
+$("submitFinalBtn").addEventListener("click",()=>{
+  state.finalAttempts++;
+  const correct=finalSel.cause==="gamble"&&finalSel.location==="junhome"&&finalSel.people.size===2&&finalSel.people.has("jaeyeon")&&finalSel.people.has("donghun");
+  const f=$("finalFeedback");f.classList.remove("hide");
+  if(correct){f.className="status good";f.innerHTML="✓ 최종 추리 성공! 도근이의 위치를 확인했습니다.";setTimeout(()=>go("ending",5),650)}
+  else{f.className="status warn";f.innerHTML="결론이 단서와 완전히 일치하지 않습니다. 위의 핵심 기록을 다시 비교해보세요.";$("hintFinalBtn").classList.remove("hide")}
+});
+$("hintFinalBtn").addEventListener("click",()=>{$("finalFeedback").innerHTML="<b>힌트</b><br>재연은 도박의 시작에 영향을 주었고, 동훈은 돈 문제로 도근이를 압박했습니다. 마지막 연락에서 준혁은 도근이에게 자신의 집으로 오라고 했습니다."});
+
+/* ENDING */
+$("connectBtn").addEventListener("click",()=>{$("ok").classList.remove("hide");$("again").classList.remove("hide");$("badge").textContent="체험 완료"});
+$("again").addEventListener("click",()=>location.reload());
+</script>
+</body>
+</html>
