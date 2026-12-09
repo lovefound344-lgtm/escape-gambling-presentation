@@ -17,7 +17,7 @@ button{font:inherit}.app{width:min(100%,580px);min-height:100vh;margin:auto;padd
 .btn{width:100%;border:0;border-radius:15px;padding:13px 14px;min-height:48px;font-weight:900;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.primary{background:linear-gradient(135deg,#38bdf8,#2dd4bf);color:#03202a}.secondary{background:#142237;border:1px solid #334155;color:#e2e8f0}.skip{background:transparent;border:1px dashed #475569;color:#94a3b8;font-size:12px}.row{display:flex;gap:8px}.row>*{flex:1}
 .status{margin-top:10px;padding:11px 12px;border:1px solid #2a3e54;border-radius:13px;background:#07111d;font-size:12px;line-height:1.55;color:#cbd5e1}.good{border-color:#34d39966;background:#064e3b2e;color:#a7f3d0}.warn{border-color:#fbbf2466;background:#78350f2b;color:#fde68a}
 .wire{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#020711;padding:7px;border:1px solid #20344a;border-radius:18px;margin:12px 0}.tile{position:relative;aspect-ratio:1;border:1px solid #334155;border-radius:11px;background:#111d2c;overflow:hidden}.tile.power{background:#0b3045;border-color:#38bdf899}.seg{position:absolute;background:#64748b;border-radius:99px}.power .seg{background:#38bdf8;box-shadow:0 0 7px #38bdf8}.n,.s{width:6px;height:52%;left:50%;transform:translateX(-50%)}.n{top:-1px}.s{bottom:-1px}.e,.w{height:6px;width:52%;top:50%;transform:translateY(-50%)}.e{right:-1px}.w{left:-1px}.node{position:absolute;width:13px;height:13px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);background:#94a3b8;border:2px solid #0f172a}.src{width:23px;height:23px;background:#fb7185;display:grid;place-items:center;font-size:10px}.bulb{position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#1e293b;font-size:9px}.bulb.lit{background:#fbbf24;color:#422006;box-shadow:0 0 12px #fbbf24}
-.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:9px}.slot{min-height:44px;border:1px dashed #475569;border-radius:11px;background:#06101b;color:#64748b;font-size:10px}.slot.fill{border-style:solid;border-color:#38bdf866;color:white;background:#082537}.frames{display:grid;grid-template-columns:1fr 1fr;gap:8px}.frame{position:relative;aspect-ratio:4/3;border:1px solid #475569;border-radius:15px;overflow:hidden;background:#0f172a;padding:0;cursor:pointer}.frame.used{opacity:.25}.scene-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.45) contrast(1.08) brightness(.55)}.person{position:absolute;bottom:-8%;height:80%;object-fit:contain;filter:grayscale(.35)}.person.a{left:2%}.person.b{right:-5%}.bike{position:absolute;width:55%;right:0;bottom:2%;filter:grayscale(.4)}.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,#38bdf80e 5px 6px);pointer-events:none}.cam{position:absolute;left:7px;top:7px;font-size:8px;font-weight:900;background:#020617c9;border:1px solid #64748b;padding:4px 5px;border-radius:7px}.cue{position:absolute;right:7px;bottom:7px;font-size:18px}.memo{position:absolute;left:47%;top:49%;width:18px;height:13px;background:#fde047;transform:rotate(-8deg);box-shadow:0 1px 4px #000}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:9px}.slot{min-height:44px;border:1px dashed #475569;border-radius:11px;background:#06101b;color:#64748b;font-size:10px}.slot.fill{border-style:solid;border-color:#38bdf866;color:white;background:#082537}.frames{display:grid;grid-template-columns:1fr 1fr;gap:8px}.frame{position:relative;aspect-ratio:4/3;border:1px solid #475569;border-radius:15px;overflow:hidden;background:#0f172a;padding:0;cursor:pointer}.frame.used{opacity:.25}.scene-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.45) contrast(1.08) brightness(.55)}.cctv-full{filter:grayscale(.18) contrast(1.04) brightness(.82);object-position:center}.frame.image-error::after{content:"CCTV 이미지 경로 확인";position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;font-size:11px;color:#fca5a5;background:#111827}.person{position:absolute;bottom:-8%;height:80%;object-fit:contain;filter:grayscale(.35)}.person.a{left:2%}.person.b{right:-5%}.bike{position:absolute;width:55%;right:0;bottom:2%;filter:grayscale(.4)}.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,#38bdf80e 5px 6px);pointer-events:none}.cam{position:absolute;left:7px;top:7px;font-size:8px;font-weight:900;background:#020617c9;border:1px solid #64748b;padding:4px 5px;border-radius:7px}.cue{position:absolute;right:7px;bottom:7px;font-size:18px}.memo{position:absolute;left:47%;top:49%;width:18px;height:13px;background:#fde047;transform:rotate(-8deg);box-shadow:0 1px 4px #000}
 .unlock{border:1px solid #34d39955;background:#064e3b36;border-radius:18px;padding:14px;margin-bottom:10px}.hub{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hub button{text-align:left;border:1px solid #334155;background:#101d2c;color:white;border-radius:19px;padding:15px;min-height:145px;cursor:pointer}.hub button.done{border-color:#34d39988;background:#063b3033}.hub .ico{font-size:27px}.hub h3{margin:18px 0 5px}.hub p{font-size:11px;line-height:1.5;color:#94a3b8;margin:0}
 .portrait{display:block;width:100%;height:245px;object-fit:contain;border:1px solid #334155;border-radius:19px;background:radial-gradient(circle at 50% 80%,#7c2d1233,transparent 55%)}.dialog{margin:10px 0;padding:12px;border-left:3px solid var(--amber);border-radius:0 13px 13px 0;background:#091522;font-size:13px;line-height:1.65}.q{width:100%;text-align:left;margin-top:7px;border:1px solid #334155;background:#111f30;color:white;border-radius:13px;padding:11px;font-weight:800}.q:disabled{opacity:.4}
 .room{position:relative;border-radius:18px;overflow:hidden;border:1px solid #334155}.room>img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.hot{position:absolute;width:44px;height:44px;border-radius:50%;border:2px solid #fde68a;background:#f59e0b55;color:white;font-weight:900;box-shadow:0 0 0 7px #fbbf2422;cursor:pointer}.hot.found{border-color:#34d399;background:#059669cc;box-shadow:none}.ev{display:none;gap:10px;margin-top:9px;padding:11px;border:1px solid #334155;background:#0b1725;border-radius:14px}.ev.show{display:flex}.ev img{width:74px;height:74px;border-radius:9px;object-fit:cover}.ev b{font-size:12px}.ev p{font-size:11px;color:#cbd5e1;line-height:1.45;margin:4px 0}
@@ -101,11 +101,42 @@ $("skipWireBtn").addEventListener("click",()=>finishWire(true));
 
 /* CCTV — 안정화 버전 */
 const CCTV_SCENES = [
-  { id: 1, html: () => `<img class="scene-bg" src="${A}backgrounds/bg-07-empty-desk.webp" alt="CCTV 장면 1 배경"><img class="person a" src="${A}characters/dokeun-neutral.webp" alt="도근"><span class="cue" aria-hidden="true">🚪</span>` },
-  { id: 2, html: () => `<img class="scene-bg" src="${A}backgrounds/bg-07-empty-desk.webp" alt="CCTV 장면 2 배경"><img class="person b" src="${A}characters/dokeun-neutral.webp" alt="도근"><span class="cue" aria-hidden="true">📱</span>` },
-  { id: 3, html: () => `<img class="scene-bg" src="${A}backgrounds/bg-02-court.webp" alt="CCTV 장면 3 배경"><img class="person a" src="${A}characters/dokeun-neutral.webp" alt="도근"><img class="person b" src="${A}characters/jaeyeon-neutral.webp" alt="재연"><i class="memo" aria-hidden="true"></i>` },
-  { id: 4, html: () => `<img class="scene-bg" src="${A}backgrounds/bg-09-evening-court.webp" alt="CCTV 장면 4 배경"><img class="person a" src="${A}characters/dokeun-neutral.webp" alt="도근"><img class="bike" src="${A}clues/cl-x-1-bicycle.webp" alt="자전거">` }
+  { id: 1, filename: "cctv1.webp" },
+  { id: 2, filename: "cctv2.webp" },
+  { id: 3, filename: "cctv3.webp" },
+  { id: 4, filename: "cctv4.webp" }
 ];
+
+// CCTV 완성 이미지가 저장된 위치를 자동으로 탐색합니다.
+// 우선순위: assets/cctv/ → assets/backgrounds/ → assets/
+function cctvAssetCandidates(filename){
+  return [
+    "./" + filename,
+    A + filename,
+    A + "characters/" + filename,
+    A + "cctv/" + filename,
+    A + "backgrounds/" + filename
+  ];
+}
+
+function attachCCTVImageFallback(img, filename, frameButton){
+  const candidates = cctvAssetCandidates(filename);
+  let index = 0;
+
+  const tryNext = () => {
+    if(index >= candidates.length){
+      img.removeEventListener("error", tryNext);
+      img.style.display = "none";
+      frameButton.classList.add("image-error");
+      frameButton.setAttribute("title", filename + " 파일을 찾지 못했습니다.");
+      return;
+    }
+    img.src = candidates[index++];
+  };
+
+  img.addEventListener("error", tryNext);
+  tryNext();
+}
 
 let cctvOrder = [];
 let cctvDeck = [];
@@ -169,16 +200,21 @@ function renderCCTV(){
     b.className = "frame " + (cctvOrder.includes(id) ? "used" : "");
     b.disabled = cctvFinishing || cctvOrder.includes(id);
     b.setAttribute("aria-label", `CCTV 후보 장면 ${id}`);
-    b.innerHTML = `${scene.html()}<i class="scan" aria-hidden="true"></i><span class="cam">RECOVERED FRAME</span>`;
 
-    // 이미지가 하나 깨져도 퍼즐 JS 전체는 계속 동작
-    b.querySelectorAll("img").forEach(img=>{
-      img.addEventListener("error", ()=>{
-        img.style.visibility = "hidden";
-        b.classList.add("image-error");
-      }, {once:true});
-    });
+    const img = document.createElement("img");
+    img.className = "scene-bg cctv-full";
+    img.alt = `CCTV 장면 ${id}`;
+    attachCCTVImageFallback(img, scene.filename, b);
 
+    const scan = document.createElement("i");
+    scan.className = "scan";
+    scan.setAttribute("aria-hidden","true");
+
+    const cam = document.createElement("span");
+    cam.className = "cam";
+    cam.textContent = "RECOVERED FRAME";
+
+    b.append(img, scan, cam);
     b.addEventListener("click", ()=>pickCCTV(id));
     frames.appendChild(b);
   });
